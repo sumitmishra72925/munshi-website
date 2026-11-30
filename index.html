@@ -1,265 +1,656 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Munshi — Coming Soon</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>मुंशी · Munshi — WhatsApp पर उधार और स्टॉक का हिसाब</title>
+  <meta name="description" content="Munshi — kirana dukaan ke liye WhatsApp-based AI assistant. Udhaar, stock aur roz ka hisaab, sirf chat karke." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-      :root {
-        --bg: #0d1117;
-        --surface: #161b22;
-        --accent: #f0a500;
-        --accent-dim: rgba(240, 165, 0, 0.12);
-        --text-primary: #f0ede6;
-        --text-muted: #8b949e;
-        --border: rgba(240, 165, 0, 0.2);
-      }
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c232d;
+      --accent: #f0a500;
+      --accent-dim: rgba(240, 165, 0, 0.12);
+      --tilak: #d62828;
+      --text: #f0ede6;
+      --muted: #8b949e;
+      --border: rgba(240, 165, 0, 0.2);
+      --wa: #25D366;
+      --wa-bubble: #144d37;
+      --radius: 16px;
+    }
 
-      html,
-      body {
-        height: 100%;
-        background: var(--bg);
-        color: var(--text-primary);
-        font-family: "DM Sans", sans-serif;
-        overflow-x: hidden;
-      }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    .hi { font-family: "Noto Sans Devanagari", "DM Sans", sans-serif; }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
 
-      body {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 2rem;
-        position: relative;
-      }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0; position: relative; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { font-weight: 400; line-height: 1.2; }
+    h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 14px;
+    }
+    h2 .hi { font-size: 0.85em; }
+    .lead { color: var(--muted); font-size: 17px; max-width: 620px; }
 
-      /* Subtle background grid */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(240, 165, 0, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(240, 165, 0, 0.03) 1px, transparent 1px);
-        background-size: 60px 60px;
-        pointer-events: none;
-        z-index: 0;
-      }
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(22, 27, 34, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { font-family: "Playfair Display", serif; font-size: 24px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .brand small { font-family: "Noto Sans Devanagari", sans-serif; font-size: 14px; color: var(--muted); margin-left: 8px; }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
 
-      /* Warm glow orb */
-      body::after {
-        content: "";
-        position: fixed;
-        top: -20%;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 700px;
-        height: 500px;
-        background: radial-gradient(
-          ellipse,
-          rgba(240, 165, 0, 0.07) 0%,
-          transparent 70%
-        );
-        pointer-events: none;
-        z-index: 0;
-      }
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 10px;
+      font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 15px;
+      text-decoration: none; border: 1px solid transparent;
+      transition: transform .15s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover { background: #ffb81c; }
+    .btn-ghost { border-color: var(--border); color: var(--text); background: transparent; }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-wa { background: var(--wa); color: #06210f; }
+    .btn-wa:hover { background: #3be07a; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
 
-      .container {
-        position: relative;
-        z-index: 1;
-        max-width: 680px;
-        width: 100%;
-        text-align: center;
-      }
+    /* ---------- Hero ---------- */
+    .hero { padding: 88px 0 96px; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 0%, rgba(240,165,0,0.10), transparent 70%),
+        linear-gradient(rgba(240,165,0,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,165,0,0.025) 1px, transparent 1px);
+      background-size: auto, 56px 56px, 56px 56px;
+    }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+    .hero h1 { font-family: "Playfair Display", serif; font-size: clamp(44px, 7vw, 72px); letter-spacing: -0.02em; }
+    .hero h1 .accent { color: var(--accent); }
+    .hero-hi { font-family: "Noto Sans Devanagari", sans-serif; font-size: clamp(20px, 2.6vw, 26px); color: var(--text); margin: 14px 0 18px; font-weight: 500; }
+    .hero p.sub { font-size: 18px; color: var(--muted); max-width: 500px; margin-bottom: 34px; }
+    .hero p.sub strong { color: var(--text); font-weight: 400; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-foot { margin-top: 28px; font-size: 13px; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; }
+    .hero-foot span::before { content: "✓ "; color: var(--accent); }
 
-      .badge {
-        display: inline-block;
-        font-family: "DM Sans", sans-serif;
-        font-size: 11px;
-        font-weight: 500;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: var(--accent);
-        background: var(--accent-dim);
-        border: 1px solid var(--border);
-        padding: 6px 16px;
-        border-radius: 100px;
-        margin-bottom: 2rem;
-        animation: fadeUp 0.6s ease both;
-      }
+    /* ---------- Phone mockup ---------- */
+    .phone {
+      width: 100%; max-width: 360px; margin: 0 auto;
+      background: #0b0f14; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 34px; padding: 12px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,165,0,0.08);
+      transform: rotate(-1.5deg);
+    }
+    .screen { background: #0b141a; border-radius: 24px; overflow: hidden; }
+    .chat-head {
+      background: #1f2c34; padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--accent);
+      color: var(--bg); display: grid; place-items: center;
+      font-family: "Playfair Display", serif; font-size: 18px; font-weight: 700; flex: none;
+    }
+    .chat-head .name { font-size: 15px; color: #e9edef; font-weight: 500; }
+    .chat-head .status { font-size: 12px; color: #8696a0; }
+    .chat-body {
+      padding: 16px 12px 18px; display: flex; flex-direction: column; gap: 8px; min-height: 380px;
+      background-color: #0b141a;
+      background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .bubble {
+      max-width: 84%; padding: 8px 11px 6px; border-radius: 9px; font-size: 14px; line-height: 1.5;
+      color: #e9edef; position: relative; font-family: "Noto Sans Devanagari", sans-serif; font-weight: 400;
+      opacity: 0; animation: bubbleIn .5s forwards;
+    }
+    .bubble .time { display: block; text-align: right; font-size: 10.5px; color: #8696a0; margin-top: 2px; font-family: "DM Sans", sans-serif; }
+    .bubble.in { background: #202c33; align-self: flex-start; border-top-left-radius: 2px; }
+    .bubble.out { background: var(--wa-bubble); align-self: flex-end; border-top-right-radius: 2px; }
+    .bubble.voice { display: flex; align-items: center; gap: 10px; font-family: "DM Sans", sans-serif; }
+    .bubble.voice .wave { display: flex; gap: 2px; align-items: center; height: 18px; }
+    .bubble.voice .wave i { width: 2px; background: #8696a0; border-radius: 2px; }
+    .bubble.voice .dur { font-size: 12px; color: #8696a0; }
+    .bubble:nth-child(1) { animation-delay: .3s; }
+    .bubble:nth-child(2) { animation-delay: 1.1s; }
+    .bubble:nth-child(3) { animation-delay: 2.0s; }
+    .bubble:nth-child(4) { animation-delay: 2.9s; }
+    .bubble:nth-child(5) { animation-delay: 3.8s; }
+    .bubble:nth-child(6) { animation-delay: 4.7s; }
+    @keyframes bubbleIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-      .logo {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(52px, 10vw, 80px);
-        font-weight: 700;
-        color: var(--text-primary);
-        line-height: 1;
-        letter-spacing: -0.02em;
-        margin-bottom: 0.3em;
-        animation: fadeUp 0.6s 0.1s ease both;
-      }
+    /* ---------- Problem ---------- */
+    .problem { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 44px; }
+    .ledger {
+      background: #f4ecd8; color: #2b2218; border-radius: 6px; padding: 28px 28px 22px;
+      font-family: "Noto Sans Devanagari", sans-serif; transform: rotate(1deg);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      background-image: repeating-linear-gradient(transparent 0 31px, rgba(60,90,140,0.18) 31px 32px);
+    }
+    .ledger h3 { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 10px; border-bottom: 2px solid #b4382e; padding-bottom: 4px; display: inline-block; color: #8c2a20; }
+    .ledger ul { list-style: none; font-size: 15px; line-height: 32px; }
+    .ledger li { display: flex; justify-content: space-between; gap: 12px; }
+    .ledger li em { font-style: normal; color: #8c2a20; font-weight: 500; }
+    .ledger .strike { text-decoration: line-through; color: #8a7e6b; }
+    .pain-list { list-style: none; display: grid; gap: 22px; }
+    .pain-list li { padding-left: 22px; border-left: 2px solid var(--accent); }
+    .pain-list strong { display: block; font-family: "Noto Sans Devanagari", sans-serif; font-weight: 500; font-size: 17px; color: var(--text); }
+    .pain-list span { color: var(--muted); font-size: 15px; }
 
-      .logo span {
-        color: var(--accent);
-      }
+    /* ---------- How it works ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 30px 26px; position: relative; overflow: hidden;
+    }
+    .step::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+    .step-num {
+      font-family: "Playfair Display", serif; font-size: 44px; color: var(--accent); opacity: .85; line-height: 1; margin-bottom: 14px;
+    }
+    .step h3 { font-family: "Noto Sans Devanagari", sans-serif; font-size: 19px; font-weight: 500; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 15px; }
+    .sample {
+      margin-top: 16px; font-family: "Noto Sans Devanagari", sans-serif; font-size: 14px; color: var(--text);
+      background: var(--accent-dim); border-radius: 10px; padding: 10px 12px; font-weight: 400;
+    }
 
-      .tagline {
-        font-family: "DM Sans", sans-serif;
-        font-size: clamp(14px, 2.5vw, 17px);
-        font-weight: 300;
-        color: var(--text-muted);
-        line-height: 1.7;
-        max-width: 460px;
-        margin: 0 auto 3rem;
-        animation: fadeUp 0.6s 0.2s ease both;
-      }
+    /* ---------- Features ---------- */
+    .features { background: var(--bg); }
+    .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 52px; }
+    .feat {
+      display: grid; grid-template-columns: 52px 1fr; gap: 18px; padding: 26px;
+      border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); background: var(--surface);
+      transition: border-color .25s, transform .25s;
+    }
+    .feat:hover { border-color: var(--border); transform: translateY(-2px); }
+    .feat-icon {
+      width: 52px; height: 52px; border-radius: 14px; background: var(--accent-dim);
+      color: var(--accent); display: grid; place-items: center;
+    }
+    .feat-icon svg { width: 26px; height: 26px; }
+    .feat h3 { font-family: "Noto Sans Devanagari", sans-serif; font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+    .feat .en { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; font-weight: 500; }
+    .feat p { color: var(--muted); font-size: 15px; }
 
-      .tagline strong {
-        color: var(--text-primary);
-        font-weight: 400;
-      }
+    /* ---------- Demo ---------- */
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .demo-list { list-style: none; margin-top: 26px; display: grid; gap: 16px; }
+    .demo-list li { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); font-size: 15px; }
+    .demo-list li b { color: var(--text); font-weight: 500; font-family: "Noto Sans Devanagari", sans-serif; }
+    .demo-list .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 9px; flex: none; }
 
-      .divider {
-        width: 48px;
-        height: 1px;
-        background: var(--accent);
-        margin: 0 auto 3rem;
-        opacity: 0.5;
-        animation: fadeUp 0.6s 0.25s ease both;
-      }
+    /* ---------- Who ---------- */
+    .who { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
+    .who .lead { margin: 0 auto; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; }
+    .chip {
+      font-family: "Noto Sans Devanagari", sans-serif; font-size: 15px; padding: 10px 18px; border-radius: 100px;
+      border: 1px solid var(--border); color: var(--text); background: var(--bg);
+    }
 
-      .contact-card {
-        display: inline-flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.6rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 1.8rem 2.8rem;
-        animation: fadeUp 0.6s 0.3s ease both;
-        position: relative;
-        overflow: hidden;
-      }
+    /* ---------- Trust ---------- */
+    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+    .trust {
+      padding: 28px; border-radius: var(--radius); background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .trust .t-icon { color: var(--accent); margin-bottom: 14px; }
+    .trust .t-icon svg { width: 28px; height: 28px; }
+    .trust h3 { font-family: "Noto Sans Devanagari", sans-serif; font-size: 17px; font-weight: 500; margin-bottom: 6px; }
+    .trust p { color: var(--muted); font-size: 14.5px; }
 
-      .contact-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--accent),
-          transparent
-        );
-      }
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 760px; margin: 48px auto 0; display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 18px 22px;
+    }
+    details[open] { border-color: var(--border); }
+    summary {
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-family: "Noto Sans Devanagari", sans-serif; font-size: 16px; font-weight: 500;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin-top: 12px; color: var(--muted); font-size: 15px; }
 
-      .contact-label {
-        font-size: 11px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        font-weight: 500;
-      }
+    /* ---------- Final CTA ---------- */
+    .final { text-align: center; padding: 110px 0; }
+    .final h2 { font-family: "Playfair Display", serif; font-size: clamp(34px, 5vw, 54px); }
+    .final .hi-line { font-family: "Noto Sans Devanagari", sans-serif; color: var(--accent); font-size: 20px; margin: 10px 0 30px; font-weight: 500; }
+    .final .cta-row { justify-content: center; }
+    .final .note { margin-top: 22px; font-size: 13px; color: var(--muted); }
 
-      .contact-phone {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(22px, 5vw, 30px);
-        color: var(--text-primary);
-        letter-spacing: 0.02em;
-      }
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--border); padding: 36px 0 44px; color: var(--muted); font-size: 13px; }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .foot-links a { text-decoration: none; transition: color .2s; }
+    .foot-links a:hover { color: var(--accent); }
 
-      .contact-phone a {
-        color: inherit;
-        text-decoration: none;
-        transition: color 0.2s;
-      }
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
 
-      .contact-phone a:hover {
-        color: var(--accent);
-      }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      section { padding: 72px 0; }
+      .hero-grid, .problem-grid, .demo-grid { grid-template-columns: 1fr; gap: 44px; }
+      .hero { padding: 56px 0 72px; }
+      .phone { transform: none; max-width: 340px; }
+      .steps, .trust-grid { grid-template-columns: 1fr; }
+      .feat-grid { grid-template-columns: 1fr; }
+      .nav-links a.hide-m { display: none; }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 0 18px; }
+      .nav-links { gap: 14px; }
+      .brand small { display: none; }
+      .btn { width: 100%; justify-content: center; }
+      .cta-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .bubble { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
 
-      .contact-sub {
-        font-size: 12px;
-        color: var(--text-muted);
-        font-weight: 300;
-      }
-
-      .footer {
-        margin-top: 3rem;
-        font-size: 12px;
-        color: var(--text-muted);
-        opacity: 0.5;
-        animation: fadeUp 0.6s 0.4s ease both;
-        letter-spacing: 0.04em;
-      }
-
-       .footer a {
-        color: var(--text-muted);
-        text-decoration: none;
-        transition: color 0.2s;
-      }
-
-      .footer a:hover {
-        color: var(--accent);
-      }
-
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @media (max-width: 480px) {
-        .contact-card {
-          padding: 1.4rem 1.8rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <div class="badge">✦ &nbsp; Something big is coming</div>
-      <h1 class="logo">Munshi<span>.</span></h1>
-      <p class="tagline">
-        Your <strong>AI-powered shop assistant</strong> — tracking credit,
-        stock, and daily accounts right from <strong>WhatsApp</strong>. No app.
-        No forms. Just chat.
-      </p>
-      <div class="divider"></div>
-      <div class="contact-card">
-        <p class="contact-label">Get in touch</p>
-        <p class="contact-phone">
-          <a href="tel:+917557585230">+91 75575 85230</a>
-        </p>
-        <p class="contact-sub">WhatsApp &amp; calls welcome</p>
-      </div>
-        <p class="footer">
-        digitalmunshi.co.in &nbsp;·&nbsp; Launching soon &nbsp;·&nbsp;
-        <a href="/legal">Privacy Policy</a> &nbsp;·&nbsp;
-        <a href="/legal">Terms of Service</a>
-      </p>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Munshi<span>.</span><small class="hi">मुंशी</small></a>
+      <nav class="nav-links">
+        <a class="hide-m" href="#how">कैसे काम करता है</a>
+        <a class="hide-m" href="#features">सुविधाएँ</a>
+        <a href="#faq">FAQ</a>
+        <a href="#join" class="btn btn-primary" style="padding:9px 16px;font-size:14px;">Join Pilot</a>
+      </nav>
     </div>
-  </body>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">WhatsApp-first · Pilot चल रहा है</span>
+          <h1>Your shop's <span class="accent">Munshi</span>,<br />always on WhatsApp.</h1>
+          <p class="hi-line hero-hi">उधार, स्टॉक और रोज़ का हिसाब — बस चैट करके।</p>
+          <p class="sub">
+            बोलिए या लिखिए: <strong>"Ramesh ko 200 ka udhaar diya"</strong>. Munshi उसे
+            नोट कर लेता है, स्टॉक घटा देता है, और शाम को आपका <strong>रोज़ का हिसाब</strong> भेज देता है।
+            कोई ऐप नहीं, कोई फॉर्म नहीं।
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#join">
+              Pilot में जुड़ें
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#how">देखें कैसे चलता है</a>
+          </div>
+          <div class="hero-foot">
+            <span>कोई ऐप इंस्टॉल नहीं</span>
+            <span>आवाज़ में भी बोल सकते हैं</span>
+            <span>हिंदी में जवाब</span>
+          </div>
+        </div>
+
+        <!-- Phone mockup: sample conversation -->
+        <div class="phone" aria-label="Munshi WhatsApp conversation sample">
+          <div class="screen">
+            <div class="chat-head">
+              <div class="avatar">म</div>
+              <div>
+                <div class="name hi">मुंशी</div>
+                <div class="status">online</div>
+              </div>
+            </div>
+            <div class="chat-body">
+              <div class="bubble out hi">Ramesh ko 200 ka udhaar diya<span class="time">10:14</span></div>
+              <div class="bubble in hi">✅ Ramesh का ₹200 उधार नोट हो गया!<span class="time">10:14</span></div>
+              <div class="bubble out voice">
+                <span class="wave" aria-hidden="true">
+                  <i style="height:6px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:7px"></i><i style="height:11px"></i>
+                </span>
+                <span class="dur">0:04 · voice note</span>
+              </div>
+              <div class="bubble in hi">✅ Chini का स्टॉक अपडेट हो गया! अब: 10 kg<span class="time">10:31</span></div>
+              <div class="bubble out hi">Ramesh ne 100 diye<span class="time">18:02</span></div>
+              <div class="bubble in hi">📊 आज का हिसाब (30 नव)<br />💸 उधार दिया: ₹1,450<br />💰 उधार मिला: ₹600<br />⚠️ कम स्टॉक: 2 आइटम<span class="time">21:00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="problem">
+      <div class="wrap">
+        <span class="eyebrow reveal">समस्या</span>
+        <h2 class="reveal">कॉपी में लिखा, <span class="hi" style="color:var(--accent)">फिर भी हिसाब गड़बड़</span></h2>
+        <p class="lead reveal">उधार की पर्ची खो जाती है, किसने कितना दिया याद नहीं रहता, और माल ख़त्म होने के बाद पता चलता है। यह आपकी गलती नहीं — यह बस पुराना तरीका है।</p>
+
+        <div class="problem-grid">
+          <div class="ledger reveal" aria-hidden="true">
+            <h3>उधार की बही</h3>
+            <ul>
+              <li><span>रमेश</span><em>₹200</em></li>
+              <li><span>सुरेश</span><em>₹350</em></li>
+              <li class="strike"><span>मोहन</span><span>₹???</span></li>
+              <li><span>चीनी</span><span>कितना बचा?</span></li>
+              <li><span>तेल</span><span class="strike">खत्म</span></li>
+            </ul>
+          </div>
+
+          <ul class="pain-list">
+            <li class="reveal">
+              <strong>उधार का हिसाब भूल जाते हैं</strong>
+              <span>किसने कितना लिया, कब लौटाया — कॉपी में पन्ने पलटने पड़ते हैं।</span>
+            </li>
+            <li class="reveal">
+              <strong>स्टॉक का अंदाज़ा ग़लत</strong>
+              <span>माल कितना बचा है, यह सिर्फ़ डिब्बा खोलकर पता चलता है।</span>
+            </li>
+            <li class="reveal">
+              <strong>शाम का हिसाब मुश्किल</strong>
+              <span>दिन भर की बिक्री और उधार जोड़ने में घंटा भर लग जाता है।</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how">
+      <div class="wrap">
+        <span class="eyebrow reveal">कैसे काम करता है</span>
+        <h2 class="reveal">तीन चीज़ें, <span class="hi" style="color:var(--accent)">बस WhatsApp पर</span></h2>
+        <p class="lead reveal">कोई नई ऐप नहीं सीखनी। जो रोज़ करते हैं, वही बोलिए या लिखिए।</p>
+
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-num">01</div>
+            <h3>बोलिए या लिखिए</h3>
+            <p>उधार दिया, माल आया, या माल बिक गया — जैसे आप ग्राहक से बोलते हैं, वैसे ही लिखिए या voice note भेजिए।</p>
+            <div class="sample hi">"Chini 10 kg aaya"</div>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">02</div>
+            <h3>Munshi नोट कर लेता है</h3>
+            <p>हिंदी में पुष्टि मिलती है। गलत हो तो जवाब को quote करके बस सुधार बता दीजिए।</p>
+            <div class="sample hi">✅ Chini का स्टॉक अपडेट हो गया! अब: 10 kg</div>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">03</div>
+            <h3>रोज़ का हिसाब पाइए</h3>
+            <p>रात 9 बजे आपके WhatsApp पर दिन भर का उधार, वसूली और कम स्टॉक की सूची आती है।</p>
+            <div class="sample hi">📊 आज का हिसाब — उधार दिया, उधार मिला, कम स्टॉक</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="features">
+      <div class="wrap">
+        <span class="eyebrow reveal">सुविधाएँ</span>
+        <h2 class="reveal">दुकान का रोज़ का <span class="hi" style="color:var(--accent)">सब काम</span></h2>
+        <p class="lead reveal">एक नंबर, एक चैट — और दुकान का पूरा हिसाब।</p>
+
+        <div class="feat-grid">
+          <div class="feat reveal">
+            <div class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.4-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.2 0-2.2-.6-2.6-1.6M12 6v2m0 8v2"/></svg>
+            </div>
+            <div>
+              <div class="en">Udhaar Tracking</div>
+              <h3>उधार और वसूली</h3>
+              <p>किसने कितना लिया, कितना लौटाया, और बाकी कितना है — ग्राहक के नाम से तुरंत देखिए।</p>
+            </div>
+          </div>
+
+          <div class="feat reveal">
+            <div class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7M12 11v10"/></svg>
+            </div>
+            <div>
+              <div class="en">Stock Ledger</div>
+              <h3>स्टॉक का हिसाब</h3>
+              <p>माल आया या बिका, मात्रा अपने आप घटती-बढ़ती है। हर बदलाव का रिकॉर्ड रहता है।</p>
+            </div>
+          </div>
+
+          <div class="feat reveal">
+            <div class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>
+            </div>
+            <div>
+              <div class="en">Shopping List</div>
+              <h3>खरीदारी लिस्ट</h3>
+              <p>कौन सा सामान कम है या ख़त्म हो गया — अपने आप लिस्ट में जुड़ जाता है। बाज़ार जाने से पहले देख लीजिए।</p>
+            </div>
+          </div>
+
+          <div class="feat reveal">
+            <div class="feat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3m2 0h3"/></svg>
+            </div>
+            <div>
+              <div class="en">Daily Summary</div>
+              <h3>रोज़ का हिसाब</h3>
+              <p>हर शाम 9 बजे, दिन भर की बिक्री, उधार और कम स्टॉक का सार सीधे WhatsApp पर।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMO / VOICE ============ -->
+    <section>
+      <div class="wrap demo-grid">
+        <div class="reveal">
+          <span class="eyebrow">आवाज़ भी चलती है</span>
+          <h2>टाइप करना नहीं आता?<br /><span class="hi" style="color:var(--accent); font-size:.82em">कोई बात नहीं — बोलिए।</span></h2>
+          <p class="lead">हिंदी और भोजपुरी मिले बोलचाल में भी। Voice note भेजिए, Munshi समझकर हिसाब लिख देगा।</p>
+          <ul class="demo-list">
+            <li><span class="dot"></span><span><b>"Suresh ka 350 baki hai"</b> — बकाया पूछें</span></li>
+            <li><span class="dot"></span><span><b>"Tel khatam ho gaya"</b> — स्टॉक ख़त्म दर्ज करें</span></li>
+            <li><span class="dot"></span><span><b>"Kya kya kam hai?"</b> — कम स्टॉक की सूची पाएँ</span></li>
+            <li><span class="dot"></span><span><b>गलती हो गई?</b> — जवाब को quote करके सुधारें या रद्द करें</span></li>
+          </ul>
+        </div>
+        <div class="reveal" style="display:grid;gap:14px;">
+          <div class="bubble out hi" style="opacity:1;animation:none;max-width:100%;align-self:flex-end;">Suresh ka 350 baki hai<span class="time">09:12</span></div>
+          <div class="bubble in hi" style="opacity:1;animation:none;max-width:100%;">📊 सुरेश का बाकी: ₹350<span class="time">09:12</span></div>
+          <div class="bubble out hi" style="opacity:1;animation:none;max-width:100%;">Tel khatam ho gaya<span class="time">09:40</span></div>
+          <div class="bubble in hi" style="opacity:1;animation:none;max-width:100%;">✅ तेल को खत्म दर्ज कर दिया। 🛒 खरीदारी लिस्ट में भी जोड़ दिया।<span class="time">09:40</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO ============ -->
+    <section class="who">
+      <div class="wrap">
+        <span class="eyebrow reveal">किसके लिए</span>
+        <h2 class="reveal">हर छोटी दुकान के लिए</h2>
+        <p class="lead reveal">किराना से लेकर सब्ज़ी, दवा और सिलाई तक — जहाँ उधार चलता है, वहाँ Munshi काम आता है।</p>
+        <div class="chips reveal">
+          <span class="chip">किराना</span>
+          <span class="chip">सब्ज़ी</span>
+          <span class="chip">मिठाई की दुकान</span>
+          <span class="chip">दवा की दुकान</span>
+          <span class="chip">दर्ज़ी</span>
+          <span class="chip">मोबाइल रिपेयर</span>
+          <span class="chip">स्टेशनरी</span>
+          <span class="chip">होटल</span>
+          <span class="chip">मछली / चिकन / मटन</span>
+          <span class="chip">कपड़े</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST ============ -->
+    <section>
+      <div class="wrap">
+        <span class="eyebrow reveal">भरोसा</span>
+        <h2 class="reveal">आपका डेटा, <span class="hi" style="color:var(--accent)">आपका ही रहता है</span></h2>
+        <p class="lead reveal">हम जानते हैं कि ग्राहकों के नाम और हिसाब बहुत निजी होते हैं। इसलिए हमारी साफ़ नीति है।</p>
+
+        <div class="trust-grid">
+          <div class="trust reveal">
+            <div class="t-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <h3>डेटा बेचा नहीं जाता</h3>
+            <p>आपका हिसाब किसी को बेचा या विज्ञापन के लिए इस्तेमाल नहीं किया जाता।</p>
+          </div>
+          <div class="trust reveal">
+            <div class="t-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>कभी भी डिलीट करें</h3>
+            <p>WhatsApp पर "DELETE MY DATA" लिखिए। आपका डेटा हटा दिया जाएगा।</p>
+          </div>
+          <div class="trust reveal">
+            <div class="t-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <h3>Pilot अभी सीमित है</h3>
+            <p>चुनिंदा दुकानों के साथ शुरुआत। पहले महीने में मुफ़्त, कोई छिपा शुल्क नहीं।</p>
+          </div>
+        </div>
+        <p class="reveal" style="margin-top:22px;font-size:14px;color:var(--muted);">
+          पूरी जानकारी: <a href="/legal/#privacy" style="color:var(--accent)">Privacy Policy</a> ·
+          <a href="/legal/#terms" style="color:var(--accent)">Terms of Service</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" style="padding-top:40px;">
+      <div class="wrap" style="text-align:center;">
+        <span class="eyebrow reveal">सवाल-जवाब</span>
+        <h2 class="reveal">अक्सर पूछे जाने वाले सवाल</h2>
+      </div>
+      <div class="wrap faq reveal">
+        <details>
+          <summary>क्या इसके लिए कोई ऐप डाउनलोड करना होगा?</summary>
+          <p>नहीं। Munshi पूरी तरह WhatsApp पर चलता है। बस हमारा नंबर सेव करके चैट शुरू करनी है।</p>
+        </details>
+        <details>
+          <summary>क्या मैं बोलकर भी हिसाब लिखवा सकता हूँ?</summary>
+          <p>हाँ। Voice note भेजिए। Munshi उसे समझकर उधार, स्टॉक या बकाया का हिसाब दर्ज करता है।</p>
+        </details>
+        <details>
+          <summary>अगर Munshi कोई बात गलत समझ ले तो?</summary>
+          <p>उसके जवाब को quote (reply) करके बस सही बात लिख दीजिए, वह एंट्री ठीक कर देगा। गलत एंट्री रद्द करने का भी विकल्प है।</p>
+        </details>
+        <details>
+          <summary>क्या मेरे ग्राहकों को भी कुछ करना होगा?</summary>
+          <p>नहीं। ग्राहक Munshi से सीधे बात नहीं करते। सिर्फ़ दुकानदार ही चैट करता है।</p>
+        </details>
+        <details>
+          <summary>क्या यह मुफ़्त है?</summary>
+          <p>Pilot के दौरान मुफ़्त है। भविष्य में कोई भी शुल्क लागू होने से पहले आपको बताया जाएगा, और आप चाहें तो मना भी कर सकते हैं।</p>
+        </details>
+        <details>
+          <summary>क्या यह GST या टैक्स का हिसाब भी करता है?</summary>
+          <p>नहीं। Munshi रोज़ की दुकान का बही-खाता संभालने में मदद करता है। GST या टैक्स के लिए अपने CA से सलाह लें।</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section id="join" class="final">
+      <div class="wrap">
+        <h2 class="reveal">आज से हिसाब <span style="color:var(--accent);">Munshi</span> के साथ</h2>
+        <p class="hi-line reveal">एक message भेजिए, बाकी Munshi संभाल लेगा।</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-wa" href="https://wa.me/917557585230?text=%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%B6%E0%A5%80%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A5%81%E0%A4%A1%E0%A4%BC%E0%A4%A8%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%A4%E0%A4%BE%20%E0%A4%B9%E0%A5%82%E0%A4%81" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.6-1.2.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+            WhatsApp पर चैट शुरू करें
+          </a>
+          <a class="btn btn-ghost" href="tel:+917557585230">कॉल करें · +91 75575 85230</a>
+        </div>
+        <p class="note reveal">सीमित pilot slots · Pilot में शामिल होने के लिए संपर्क करें</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div>
+        <span class="brand" style="font-size:18px;">Munshi<span>.</span></span>
+        <span class="hi" style="margin-left:8px;">मुंशी</span>
+        <span style="margin-left:12px;">© 2026 · digitalmunshi.co.in</span>
+      </div>
+      <nav class="foot-links">
+        <a href="#how">कैसे काम करता है</a>
+        <a href="#faq">FAQ</a>
+        <a href="/legal/#privacy">Privacy Policy</a>
+        <a href="/legal/#terms">Terms of Service</a>
+        <a href="tel:+917557585230">संपर्क</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal-on-scroll. Elements are visible by default; JS only adds the entrance animation.
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
 </html>
