@@ -210,6 +210,16 @@
         letter-spacing: 0.04em;
       }
 
+       .footer a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .footer a:hover {
+        color: var(--accent);
+      }
+
       @keyframes fadeUp {
         from {
           opacity: 0;
@@ -245,7 +255,11 @@
         </p>
         <p class="contact-sub">WhatsApp &amp; calls welcome</p>
       </div>
-      <p class="footer">digitalmunshi.co.in &nbsp;·&nbsp; Launching soon</p>
+        <p class="footer">
+        digitalmunshi.co.in &nbsp;·&nbsp; Launching soon &nbsp;·&nbsp;
+        <a href="/legal/#privacy">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="/legal/#terms">Terms of Service</a>
+      </p>
     </div>
   </body>
 </html>
