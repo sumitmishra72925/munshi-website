@@ -65,6 +65,11 @@
         margin: 24px 0 8px;
         color: var(--text);
       }
+      h4 {
+        font-size: 0.95rem;
+        margin: 16px 0 6px;
+        color: var(--accent);
+      }
       p,
       li {
         color: var(--text);
@@ -133,8 +138,8 @@
     <main>
       <h1>Privacy Policy &amp; Terms of Service</h1>
       <p class="muted">
-        Effective date: <span class="ph">30 November 2026</span> · Last updated:
-        <span class="ph">30 November 2026</span>
+        Effective date: <span class="ph">[date notice is sent to users]</span> ·
+        Last updated: <span class="ph">6 December 2026</span>
       </p>
 
       <nav class="toc">
@@ -158,10 +163,18 @@
       <h2 id="privacy">1. Privacy Policy</h2>
 
       <div class="box">
-        <strong>In short:</strong> We read your WhatsApp messages and voice
-        notes only to keep your udhaar (credit), stock and daily summary
-        records. We do not sell your data. We do not use your data for
-        advertising. You can ask us to delete your data at any time.
+        <strong>In short:</strong> During the invited pilot, we use your
+        WhatsApp messages, voice notes and shop records both to provide Munshi
+        and to help it understand how shop owners describe transactions,
+        customers and stock, so it can respond and record them more accurately.
+        Authorised team members may review conversations. Corrections can be
+        applied for your shop only; anonymised examples may be used to improve
+        Munshi for other shops. We do not sell your data, use it for
+        advertising, or train or fine-tune AI models on it. You can ask us to
+        delete your data or stop using your conversations for improvement.
+        Before a production launch or any materially expanded use, we will
+        explain the proposed use and your choices in an updated notice, and
+        obtain consent where required by law before that use begins.
       </div>
 
       <h3>1.1 Who this applies to</h3>
@@ -191,6 +204,16 @@
           <strong>Technical data:</strong> message timestamps, message
           identifiers, classification results (for example, “udhaar entry”), and
           error logs needed to keep the service running and to fix problems.
+          For voice notes, this also includes whether a message was spoken or
+          typed and technical details from transcription, such as the detected
+          language and confidence.
+        </li>
+        <li>
+          <strong>Quality-review records:</strong> when a Munshi reply looks
+          wrong, we keep a private snapshot of that conversation (the reply,
+          the few messages before and after it, how Munshi understood them, and
+          what the correct result should have been) so that we can find the
+          cause and fix it. See section 1.3.
         </li>
       </ul>
       <p>
@@ -207,6 +230,11 @@
         </li>
         <li>To send you replies, confirmations, and daily summaries.</li>
         <li>
+          During the pilot, to improve accuracy by learning how shop owners
+          describe transactions, names, items and quantities, as explained
+          below.
+        </li>
+        <li>
           To maintain, secure, debug and improve the service during the pilot.
         </li>
         <li>To meet legal obligations and respond to lawful requests.</li>
@@ -214,6 +242,50 @@
       <p>
         We do not use your business records to train public AI models, and we do
         not sell or rent them to anyone.
+      </p>
+
+      <h4>How we learn from mistakes</h4>
+      <p>
+        To help Munshi understand the many ways shop owners speak and write, we
+        look for conversations where Munshi may have gone wrong:
+      </p>
+      <ul>
+        <li>
+          Our team can mark a Munshi reply as wrong, and our systems
+          automatically flag conversations that show signs of trouble (for
+          example, Munshi repeating itself, asking for confirmation more than
+          once, or not understanding a message).
+        </li>
+        <li>
+          Each week, our team may also review a small random sample of
+          conversations, so that we can measure how well Munshi is doing.
+        </li>
+        <li>
+          Reviews are done only by authorised members of our team. Once a
+          mistake is understood and the correct result is confirmed, we may use
+          it in three ways:
+          <ul>
+            <li>
+              as an automated test, so the same mistake does not come back;
+            </li>
+            <li>
+              as a shortcut for your shop only, such as a spelling or
+              pronunciation of one of your customers’ names that you have
+              confirmed, which is never used for any other shop; and
+            </li>
+            <li>
+              as an <strong>anonymised example</strong>, with phone numbers and
+              names removed, that helps Munshi understand similar messages from
+              any shop. Such examples may be included in the instructions sent
+              to our AI providers (section 1.4).
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <p>
+        We do not train or fine-tune any AI model, ours or a provider’s, on your
+        data. If we ever want to do so, we will tell you first and ask for your
+        consent.
       </p>
 
       <h3>1.4 Third-party service providers (sub-processors)</h3>
@@ -264,26 +336,37 @@
       <p>
         These providers process data under their own privacy terms and, where
         available, data-processing agreements. Message content sent to AI
-        providers is used to produce a response. We do not use saved business
-        data to train our own models. We rely on each provider’s applicable API
-        terms and controls regarding use and retention of submitted data.
+        providers is used to produce a response. To understand a message
+        correctly, we may send a provider your recent messages in the same
+        conversation, a limited list of your customers’ names and balances, and
+        anonymised examples (section 1.3). We never send other shops’ data, and
+        we do not send your own customers’ phone numbers. We do not use saved
+        business data to train our own models. We rely on each provider’s
+        applicable API terms and controls regarding use and retention of
+        submitted data.
       </p>
 
       <h3>1.5 Voice notes</h3>
       <p>
         Voice notes are sent to our speech-to-text provider to be converted into
-        text. Audio is retained only as needed for processing and may be deleted
-        on request by using the deletion process described below. The resulting
-        text is then handled as described in this policy.
+        text. We do not store the audio on our servers after it has been
+        transcribed. To help the provider spell names correctly, we may send it
+        a short list of your customers’ names (names only, without phone numbers
+        or balances) together with the audio. The provider handles the audio
+        under its own terms. The resulting text is handled as described in this
+        policy, and we keep technical details of the transcription (such as the
+        detected language and confidence) to measure and improve accuracy.
       </p>
 
       <h3>1.6 Customer names</h3>
       <p>
         When you enter a customer’s name (for udhaar or stock), you confirm that
-        you have the right to record it for your business purposes. Your
-        customers are not Munshi users and do not interact with Munshi directly.
-        If a customer asks you to remove their record, please delete it or ask
-        us to do so.
+        you have the right to record it for your business purposes, including
+        letting us process it as described in this policy (for example, sharing
+        it with the providers in section 1.4 to understand your messages and
+        voice notes). Your customers are not Munshi users and do not interact
+        with Munshi directly. If a customer asks you to remove their record,
+        please delete it or ask us to do so.
       </p>
 
       <h3>1.7 Data retention</h3>
@@ -295,11 +378,21 @@
         for up to
         <span class="ph">[30 days]</span> and then overwritten.
       </p>
+      <p>
+        Private quality-review snapshots (section 1.2) are kept for up to
+        <span class="ph">[12 months]</span> and then deleted. Anonymised
+        examples cannot be traced back to you or your customers, so they may be
+        kept for as long as they are useful and are not removed when you ask us
+        to delete your data. Shop-specific shortcuts, such as confirmed name
+        spellings, are deleted with your shop’s records.
+      </p>
 
       <h3>1.8 Security</h3>
       <p>
         We use encryption in transit (HTTPS/TLS), access controls on our admin
-        tools, and restricted database access. No system is perfectly secure,
+        tools, and restricted database access. Quality-review snapshots can be
+        opened only by authorised admins, and any copy used for tests or
+        examples is anonymised first. No system is perfectly secure,
         and we cannot guarantee absolute security. Pilot access is limited to
         the founding team.
       </p>
@@ -312,6 +405,14 @@
         the keyword <strong>“DELETE MY DATA”</strong> or write to the contact
         below. Withdrawing consent will stop the service for your number; some
         records may be retained where the law requires.
+      </p>
+      <p>
+        You can also ask us, at any time, to stop using your conversations for
+        quality review and improvement (section 1.3) while you keep using
+        Munshi. We will stop for future messages and delete the private
+        quality-review snapshots that relate to you. Anonymised examples that
+        were already created cannot be linked back to you and cannot be
+        individually removed.
       </p>
 
       <h3>1.10 Children</h3>
@@ -372,9 +473,14 @@
       <h3>2.4 AI accuracy</h3>
       <p>
         Munshi uses automated systems to understand messages and may
-        misinterpret voice notes, names, amounts or quantities. You agree to
-        review replies and daily summaries, and to correct errors promptly (for
-        example, by quoting the reply and saying what to fix). You remain
+        misinterpret voice notes, names, amounts or quantities. When Munshi is
+        not sure what you meant, it may ask you a follow-up question or ask for
+        confirmation before recording anything. You agree to read these
+        questions carefully, to review replies and daily summaries, and to
+        correct errors promptly (for example, by quoting the reply and saying
+        what to fix). We work to improve Munshi’s accuracy, including by
+        reviewing mistakes as described in the Privacy Policy, but we do not
+        promise that every message will be understood correctly. You remain
         responsible for decisions you make based on Munshi’s records.
       </p>
 
@@ -394,6 +500,11 @@
         </li>
         <li>
           Do not attempt to reverse-engineer, disrupt or overload the service.
+        </li>
+        <li>
+          Use Munshi only for your shop’s business. Messages you send to Munshi
+          may be reviewed by our team as described in the Privacy Policy, so
+          do not send private or unrelated personal conversations.
         </li>
       </ul>
 
@@ -434,7 +545,15 @@
       <p>
         The Munshi name, logo, software and website content belong to us. You
         keep ownership of the business data you enter. You grant us a limited
-        licence to process that data solely to provide Munshi to you.
+        licence to process that data to provide Munshi to you and to review,
+        test and improve Munshi as described in the Privacy Policy, including
+        creating anonymised examples from reviewed conversations. Anonymised
+        examples are intended not to identify you or your customers, and we may
+        use them for all shops. This licence is limited to the purposes
+        described in the Privacy Policy. Before a production launch or a
+        materially expanded use of personal data, we will provide an updated
+        notice explaining the use and available choices, and obtain any consent
+        required by law before that use begins.
       </p>
 
       <h3>2.11 Disclaimer</h3>
@@ -465,8 +584,10 @@
 
       <h3>2.14 Changes to these Terms</h3>
       <p>
-        We may update these Terms during the pilot. Continued use after notice
-        means you accept the updated Terms.
+        We may update these Terms during the pilot. We will notify you on
+        WhatsApp before material changes take effect, and may ask you to accept
+        the updated Terms again before you continue using Munshi. Continued use
+        after notice means you accept the updated Terms.
       </p>
 
       <h3>2.15 Governing law and disputes</h3>
