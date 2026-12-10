@@ -138,8 +138,16 @@
     <main>
       <h1>Privacy Policy &amp; Terms of Service</h1>
       <p class="muted">
-        Effective date: 6 December 2026 · Last updated: 6 December 2026
+        Effective date: 6 December 2026 · Last updated: 10 December 2026
       </p>
+
+      <div class="box">
+        <strong>Draft — not ready for publication or Meta submission.</strong>
+        The retention periods below are proposed limits. They require working
+        expiry and deletion procedures for all copies before they can be
+        promised to users. Consent, provider practices and the terms also need
+        review before launch.
+      </div>
 
       <nav class="toc">
         <strong>Jump to:</strong>
@@ -166,8 +174,10 @@
         WhatsApp messages, voice notes and shop records both to provide Munshi
         and to help it understand how shop owners describe transactions,
         customers and stock, so it can respond and record them more accurately.
-        Authorised team members may review conversations. Corrections can be
-        applied for your shop only; anonymised examples may be used to improve
+        We store voice recordings as well as messages and their transcripts.
+        Authorised team members may listen to recordings and review messages
+        and shop records to understand problems and improve Munshi. Corrections
+        can be applied for your shop only; anonymised examples may be used to improve
         Munshi for other shops. We do not sell your data, use it for
         advertising, or train or fine-tune AI models on it. You can ask us to
         delete your data or stop using your conversations for improvement.
@@ -192,7 +202,9 @@
         </li>
         <li>
           <strong>Messages you send:</strong> text messages and voice notes sent
-          to Munshi’s WhatsApp number, and the replies Munshi sends back.
+          to Munshi’s WhatsApp number, their audio recordings and transcripts,
+          and the replies Munshi sends back. Voice notes and messages may include
+          customer information or other people’s voices.
         </li>
         <li>
           <strong>Business records:</strong> udhaar (credit) entries, payments,
@@ -229,9 +241,9 @@
         </li>
         <li>To send you replies, confirmations, and daily summaries.</li>
         <li>
-          During the pilot, to improve accuracy by learning how shop owners
-          describe transactions, names, items and quantities, as explained
-          below.
+          During the pilot, to identify problems and improve accuracy by
+          understanding how shop owners describe transactions, names, items
+          and quantities, as explained below.
         </li>
         <li>
           To maintain, secure, debug and improve the service during the pilot.
@@ -245,13 +257,16 @@
 
       <h4>How we learn from mistakes</h4>
       <p>
-        To help Munshi understand the many ways shop owners speak and write, we
-        look for conversations where Munshi may have gone wrong:
+        To understand the problems shop owners face and help Munshi become more
+        useful, authorised team members may listen to stored voice notes and
+        review their transcripts, message logs, replies and relevant shop records.
+        This helps us find mistakes, investigate their causes and understand the
+        many ways shop owners speak and write. For example:
       </p>
       <ul>
         <li>
-          Our team can mark a Munshi reply as wrong, and our systems
-          automatically flag conversations that show signs of trouble (for
+          Our team can mark a Munshi reply as wrong, and our systems may
+          flag conversations that show signs of trouble (for
           example, Munshi repeating itself, asking for confirmation more than
           once, or not understanding a message).
         </li>
@@ -342,16 +357,22 @@
         we do not send your own customers’ phone numbers. We do not use saved
         business data to train our own models. We rely on each provider’s
         applicable API terms and controls regarding use and retention of
-        submitted data.
+        submitted data. Some providers may process information outside India,
+        subject to applicable law and their service arrangements.
       </p>
 
       <h3>1.5 Voice notes</h3>
       <p>
         Voice notes are sent to our speech-to-text provider to be converted into
-        text. We do not store the audio on our servers after it has been
-        transcribed. To help the provider spell names correctly, we may send it
-        a short list of your customers’ names (names only, without phone numbers
-        or balances) together with the audio. The provider handles the audio
+        text. We also store original audio recordings, associated message
+        identifiers and other metadata. Authorised team members may listen to
+        them alongside transcripts and message logs to investigate problems
+        and improve Munshi. Recordings may be kept on our development server
+        and transferred to an authorised team member’s computer for review and
+        to free server space. Removing a recording from the server does not
+        remove its other copies. To help the provider spell names correctly, we
+        may send it a short list of your customers’ names (names only, without
+        phone numbers or balances) together with the audio. The provider handles the audio
         under its own terms. The resulting text is handled as described in this
         policy, and we keep technical details of the transcription (such as the
         detected language and confidence) to measure and improve accuracy.
@@ -363,55 +384,77 @@
         you have the right to record it for your business purposes, including
         letting us process it as described in this policy (for example, sharing
         it with the providers in section 1.4 to understand your messages and
-        voice notes). Your customers are not Munshi users and do not interact
+        voice notes). Please avoid including other people’s voices or personal
+        information unless you have the right to share them for these purposes.
+        Your customers are not Munshi users and do not interact
         with Munshi directly. If a customer asks you to remove their record,
         please delete it or ask us to do so.
       </p>
 
       <h3>1.7 Data retention</h3>
       <p>
-        We retain business records and message logs for as long as needed for
-        the active shop account and future Munshi use-cases, including the
-        purposes described in this policy. Records remain subject to your
-        deletion request and applicable legal requirements. Backups are retained
-        for up to
-        <span class="ph">[30 days]</span> and then overwritten.
+        We keep personal data only for the purposes described in this policy,
+        subject to the following maximum periods and earlier deletion where
+        applicable law requires it:
       </p>
+      <ul>
+        <li>Voice recordings and their metadata: up to five years from capture.</li>
+        <li>Message logs and transcripts: up to five years from the message date.</li>
+        <li>
+          Shop account and business records: while the account is active and
+          for up to one year after account closure.
+        </li>
+        <li>Private quality-review snapshots: up to 12 months from creation.</li>
+        <li>
+          Backups: up to one year from creation. A backup may be deleted sooner
+          to meet the limits above or to honour a deletion request.
+        </li>
+      </ul>
       <p>
-        Private quality-review snapshots (section 1.2) are kept for up to
-        <span class="ph">[12 months]</span> and then deleted. Anonymised
-        examples cannot be traced back to you or your customers, so they may be
-        kept for as long as they are useful and are not removed when you ask us
-        to delete your data. Shop-specific shortcuts, such as confirmed name
-        spellings, are deleted with your shop’s records.
+        These limits apply to copies on servers and authorised computers as
+        well as backups. We delete sooner when a valid request or applicable
+        law requires it, unless retention is required by law. If a backup is
+        restored, we apply relevant deletion requests and expiry limits to the
+        restored data. Anonymised examples that cannot reasonably be linked
+        back to you or your customers may be kept for as long as useful and
+        cannot be individually removed. Shop-specific shortcuts, such as
+        confirmed name spellings, are deleted with your shop’s records.
       </p>
 
       <h3>1.8 Security</h3>
       <p>
         We use encryption in transit (HTTPS/TLS), access controls on our admin
-        tools, and restricted database access. Quality-review snapshots can be
+        tools, and restricted database access. Access to stored recordings and
+        review material is restricted to authorised team members. Quality-review snapshots can be
         opened only by authorised admins, and any copy used for tests or
         examples is anonymised first. No system is perfectly secure,
         and we cannot guarantee absolute security. Pilot access is limited to
         the founding team.
       </p>
 
-      <h3>1.9 Your rights</h3>
+      <h3 id="deletion">1.9 Your rights and data deletion</h3>
       <p>
         Under the Digital Personal Data Protection Act, 2023 (India), you may
         request to access, correct, or delete your personal data, withdraw your
-        consent, and raise a grievance. To do so, message us on WhatsApp with
-        the keyword <strong>“DELETE MY DATA”</strong> or write to the contact
-        below. Withdrawing consent will stop the service for your number; some
+        consent, and raise a grievance. To do so, contact us on WhatsApp with
+        the keyword <strong>“DELETE MY DATA”</strong> or email
+        <a href="mailto:digitalmunshi4@gmail.com">digitalmunshi4@gmail.com</a>.
+        Please identify the WhatsApp number associated with your account so we
+        can locate your records; we may need to verify your identity before
+        acting. Withdrawing consent will stop the service for your number; some
         records may be retained where the law requires.
+        A request to delete your data includes stored voice recordings; their
+        removal from the archive and local copies requires manual action.
       </p>
       <p>
         You can also ask us, at any time, to stop using your conversations for
         quality review and improvement (section 1.3) while you keep using
         Munshi. We will stop for future messages and delete the private
-        quality-review snapshots that relate to you. Anonymised examples that
-        were already created cannot be linked back to you and cannot be
-        individually removed.
+        quality-review snapshots that relate to you. If you also want stored
+        voice recordings or other copies deleted, tell us in your request;
+        removing recordings from the archive and local copies requires manual
+        action. Anonymised examples that were already created cannot be linked
+        back to you and cannot be individually removed.
       </p>
 
       <h3>1.10 Children</h3>
@@ -439,9 +482,10 @@
 
       <h3>2.1 Acceptance</h3>
       <p>
-        By sending a message to Munshi’s WhatsApp number or using our website,
-        you agree to these Terms and to our Privacy Policy above. If you do not
-        agree, please do not use Munshi.
+        By using Munshi, you agree to these Terms. The Privacy Policy above
+        explains how we handle your information; where consent is required,
+        we will request it separately. If you do not agree to the Terms, please
+        do not use Munshi.
       </p>
 
       <h3>2.2 Pilot status</h3>
@@ -502,8 +546,10 @@
         </li>
         <li>
           Use Munshi only for your shop’s business. Messages you send to Munshi
-          may be reviewed by our team as described in the Privacy Policy, so
-          do not send private or unrelated personal conversations.
+          may be reviewed by our team as described in the Privacy Policy. This
+          may include listening to stored voice notes and reviewing
+          transcripts and shop records. Do not send private or unrelated
+          personal conversations.
         </li>
       </ul>
 
